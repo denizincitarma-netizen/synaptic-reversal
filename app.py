@@ -3,18 +3,18 @@ import pandas as pd
 
 # Page Configuration
 st.set_page_config(
-    page_title="SynapticReversal | AI Drug Repositioning",
+    page_title="SynapticReversal | AI Drug Repositioning Platform",
     page_icon="🧬",
     layout="wide"
 )
 
 # Title and Description
-st.title("🧬 SynapticReversal")
+st.title("SynapticReversal")
 st.subheader("AI-Powered Drug Repositioning SaaS Platform for Alzheimer's Treatment")
 st.markdown("---")
 
 # Sidebar - SaaS Subscription and Control Panel
-st.sidebar.header("🚀 Platform Control")
+st.sidebar.header("Platform Control")
 subscription_tier = st.sidebar.selectbox(
     "Select Subscription Tier",
     ["Free Tier", "Researcher Pro ($99/mo)", "Enterprise"]
@@ -24,23 +24,23 @@ st.sidebar.markdown("---")
 st.sidebar.info(f"Active Plan: **{subscription_tier}**\n\nDeveloped for Conrad Challenge 2026.")
 
 # Main Screen Tabs
-tab1, tab2, tab3 = st.tabs(["💊 Gene Signature & Drug Engine", "📊 Data Matrix", "💡 About Project"])
+tab1, tab2, tab3 = st.tabs(["Gene Signature & Drug Engine", "Data Matrix", "About Project"])
 
 with tab1:
     st.header("Transcriptomic Gene Signature & AI Matching Engine")
     st.write("Upload patient disease gene signatures or search across 10,000+ compounds to simulate reversal effects for Alzheimer's.")
     
-    # Gen İmzası Yükleme Alanı (Gene Signature Uploader / Input)
-    st.markdown("### 🧬 Step 1: Disease Gene Signature Input")
+    # Gen İmzası Yükleme Alanı
+    st.markdown("### Step 1: Disease Gene Signature Input")
     uploaded_file = st.file_uploader("Upload Patient/Disease Transcriptomic Signature (.csv or .txt)", type=["csv", "txt"])
     
     if uploaded_file is not None:
-        st.success("📁 Gene signature successfully loaded and parsed (Dataset: Alzheimer's Hippocampus GEO: GSE5281)")
+        st.success("Gene signature successfully loaded and parsed (Dataset: Alzheimer's Hippocampus GEO: GSE5281)")
     else:
-        st.info("💡 Tip: You can upload a custom gene expression file or use the default pre-loaded Alzheimer's signature profile.")
+        st.info("Tip: You can upload a custom gene expression file or use the default pre-loaded Alzheimer's signature profile.")
 
     st.markdown("---")
-    st.markdown("### 💊 Step 2: Compound Screening & Matching")
+    st.markdown("### Step 2: Compound Screening & Matching")
     
     # Arama Çubuğu
     search_query = st.text_input("Search Database (e.g., Metformin, Sodium Butyrate, Compound-8492):", "Sodium Butyrate")
@@ -54,21 +54,21 @@ with tab1:
             col2.metric(label="Blood-Brain Barrier (BBB) Permeability", value="High", delta="Optimal")
             col3.metric(label="Clinical Success Probability", value="89%", delta="+11%")
             
-            st.markdown("### 📋 AI Transcriptomic Predictive Report")
+            st.markdown("### AI Transcriptomic Predictive Report")
             st.write(f"""
-            - **Target Molecule / ID:** {search_query}
-            - **Gene Signature Match:** Successfully reverses neurodegenerative up-regulated inflammatory pathways and restores synaptic marker expression.
-            - **Mechanism of Action:** HDAC inhibition, microglial modulation, and Amyloid-beta clearance via epigenetic network regulation.
+- **Target Molecule / ID:** {search_query}
+- **Gene Signature Match:** Successfully reverses neurodegenerative up-regulated inflammatory pathways and restores synaptic marker expression.
+- **Mechanism of Action:** HDAC inhibition, microglial modulation, and Amyloid-beta clearance via epigenetic network regulation.
             """)
             
             # --- TIER-BASED DYNAMIC FEATURES ---
             if subscription_tier == "Free Tier":
-                st.warning("🔒 **Free Tier Limit:** Upgrade to **Researcher Pro** to access advanced toxicity, ADMET, and full gene signature matrices.")
+                st.warning("Free Tier Limit: Upgrade to Researcher Pro to access advanced toxicity, ADMET, and full gene signature matrices.")
                 
             elif subscription_tier == "Researcher Pro ($99/mo)":
                 st.markdown("---")
-                st.markdown("### 🔬 Researcher Pro: Advanced Laboratory & ADMET Simulation Panel")
-                st.success("✨ **Finalist Level Active:** Comprehensive transcriptomic toxicity, pharmacokinetics, and molecular docking matrix loaded.")
+                st.markdown("### Researcher Pro: Advanced Laboratory & ADMET Simulation Panel")
+                st.success("Finalist Level Active: Comprehensive transcriptomic toxicity, pharmacokinetics, and molecular docking matrix loaded.")
                 
                 advanced_tox_data = {
                     "Simulation / ADMET Parameter": [
@@ -96,28 +96,28 @@ with tab1:
                         "Safe (IC50 > 10 µM)"
                     ],
                     "Clinical Status": [
-                        "🎯 Optimal Reversal", 
-                        "✅ Approved", 
-                        "✅ Approved", 
-                        "🎯 Optimal", 
-                        "🚀 Successful", 
-                        "📊 High Yield", 
-                        "🛡️ Stable", 
-                        "⏱️ Ideal Range", 
-                        "⚡ Low Interaction", 
-                        "🔒 Cardiac Safe"
+                        "Optimal Reversal", 
+                        "Approved", 
+                        "Approved", 
+                        "Optimal", 
+                        "Successful", 
+                        "High Yield", 
+                        "Stable", 
+                        "Ideal Range", 
+                        "Low Interaction", 
+                        "Cardiac Safe"
                     ]
                 }
-                st.dataframe(pd.DataFrame(advanced_tox_data), use_container_width=True)
+                st.dataframe(pd.DataFrame(advanced_tox_data), use_container_width=True, hide_index=True)
                 
             elif subscription_tier == "Enterprise":
                 st.markdown("---")
-                st.markdown("### 🏢 Enterprise: Corporate R&D & Batch Data Console")
-                st.info("🚀 **Enterprise Features Active:** Multi-target scanning, dedicated API access, and batch analysis enabled.")
+                st.markdown("### Enterprise: Corporate R&D & Batch Data Console")
+                st.info("Enterprise Features Active: Multi-target scanning, dedicated API access, and batch analysis enabled.")
                 
                 batch_mode = st.checkbox("Run Batch Gene-Signature Screening (Full 10,000+ Database)")
                 if batch_mode:
-                    st.write("🔄 Scanning disease signature across 10,482 compounds simultaneously using parallel AI clusters...")
+                    st.write("Scanning disease signature across 10,482 compounds simultaneously using parallel AI clusters...")
                     st.progress(100)
                     st.success("All corporate batch transcriptomic simulations reported and logged into the enterprise database.")
 
@@ -144,7 +144,7 @@ with tab2:
         ]
     }
     df = pd.DataFrame(data)
-    st.dataframe(df, use_container_width=True)
+    st.dataframe(df, use_container_width=True, hide_index=True)
 
 with tab3:
     st.header("About SynapticReversal")
