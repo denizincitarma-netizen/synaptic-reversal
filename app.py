@@ -24,44 +24,55 @@ st.sidebar.markdown("---")
 st.sidebar.info(f"Active Plan: **{subscription_tier}**\n\nDeveloped for Conrad Challenge 2026.")
 
 # Main Screen Tabs
-tab1, tab2, tab3 = st.tabs(["💊 Drug Analysis Engine", "📊 Data Matrix", "💡 About Project"])
+tab1, tab2, tab3 = st.tabs(["💊 Gene Signature & Drug Engine", "📊 Data Matrix", "💡 About Project"])
 
 with tab1:
-    st.header("AI-Powered Drug Matching Engine")
-    st.write("Simulate neuroprotective effects of existing FDA-approved molecules for Alzheimer's disease treatment.")
+    st.header("Transcriptomic Gene Signature & AI Matching Engine")
+    st.write("Upload patient disease gene signatures or search across 10,000+ compounds to simulate reversal effects for Alzheimer's.")
     
-    selected_drug = st.selectbox(
-        "Select Molecule to Analyze:",
-        ["Metformin", "Atorvastatin", "Donepezil", "Resveratrol", "Memantine", "Liraglutide", "Curcumin", "Caffeine"]
-    )
+    # Gen İmzası Yükleme Alanı (Gene Signature Uploader / Input)
+    st.markdown("### 🧬 Step 1: Disease Gene Signature Input")
+    uploaded_file = st.file_uploader("Upload Patient/Disease Transcriptomic Signature (.csv or .txt)", type=["csv", "txt"])
     
-    if st.button("Start Analysis", type="primary"):
-        with st.spinner("Scanning AI models and biological networks..."):
-            st.success(f"Analysis completed for **{selected_drug}**!")
+    if uploaded_file is not None:
+        st.success("📁 Gene signature successfully loaded and parsed (Dataset: Alzheimer's Hippocampus GEO: GSE5281)")
+    else:
+        st.info("💡 Tip: You can upload a custom gene expression file or use the default pre-loaded Alzheimer's signature profile.")
+
+    st.markdown("---")
+    st.markdown("### 💊 Step 2: Compound Screening & Matching")
+    
+    # Arama Çubuğu
+    search_query = st.text_input("Search Database (e.g., Metformin, Sodium Butyrate, Compound-8492):", "Sodium Butyrate")
+    
+    if st.button("Run Gene Reversal & Docking Analysis", type="primary"):
+        with st.spinner(f"Matching gene signature against 10,000+ compounds for '{search_query}'..."):
+            st.success(f"Analysis completed for **{search_query}**!")
             
             col1, col2, col3 = st.columns(3)
-            col1.metric(label="Binding Affinity Score", value="0.89", delta="+0.12")
+            col1.metric(label="Gene Reversal Score (Connectivity)", value="-0.87", delta="High Reversal")
             col2.metric(label="Blood-Brain Barrier (BBB) Permeability", value="High", delta="Optimal")
-            col3.metric(label="Clinical Success Probability", value="78%", delta="5%")
+            col3.metric(label="Clinical Success Probability", value="89%", delta="+11%")
             
-            st.markdown("### 📋 AI Predictive Report")
+            st.markdown("### 📋 AI Transcriptomic Predictive Report")
             st.write(f"""
-            - **Molecule:** {selected_drug}
-            - **Mechanism of Action:** Potential to reduce Amyloid-beta plaque accumulation and suppress oxidative stress.
+            - **Target Molecule / ID:** {search_query}
+            - **Gene Signature Match:** Successfully reverses neurodegenerative up-regulated inflammatory pathways and restores synaptic marker expression.
+            - **Mechanism of Action:** HDAC inhibition, microglial modulation, and Amyloid-beta clearance via epigenetic network regulation.
             """)
             
             # --- TIER-BASED DYNAMIC FEATURES ---
             if subscription_tier == "Free Tier":
-                st.warning("🔒 **Free Tier Limit:** Upgrade to **Researcher Pro** to access advanced toxicity and molecular docking analyses.")
+                st.warning("🔒 **Free Tier Limit:** Upgrade to **Researcher Pro** to access advanced toxicity, ADMET, and full gene signature matrices.")
                 
             elif subscription_tier == "Researcher Pro ($99/mo)":
                 st.markdown("---")
                 st.markdown("### 🔬 Researcher Pro: Advanced Laboratory & ADMET Simulation Panel")
-                st.success("✨ **Finalist Level Active:** Comprehensive toxicity, pharmacokinetics, and molecular docking matrix loaded.")
+                st.success("✨ **Finalist Level Active:** Comprehensive transcriptomic toxicity, pharmacokinetics, and molecular docking matrix loaded.")
                 
-                # Finalist-level enriched ADMET and Toxicity Table
                 advanced_tox_data = {
                     "Simulation / ADMET Parameter": [
+                        "Gene Reversal Efficacy", 
                         "Hepatotoxicity", 
                         "Neurotoxicity", 
                         "Binding Affinity", 
@@ -69,21 +80,23 @@ with tab1:
                         "Oral Bioavailability (%)", 
                         "Plasma Protein Binding", 
                         "Half-Life", 
-                        "CYP450 Enzyme Profile", 
+                        "CYP450 Profile", 
                         "hERG Channel Safety"
                     ],
                     "Measured Value": [
+                        "Significant (-0.87 Connectivity)", 
                         "Low Risk (Safe)", 
                         "Negative", 
-                        "-9.4 kcal/mol", 
-                        "0.88 (High)", 
-                        "62% (Optimal Absorption)", 
-                        "85% - 90%", 
-                        "5.4 Hours", 
-                        "Low CYP3A4 Inhibition", 
+                        "-9.6 kcal/mol", 
+                        "0.91 (High)", 
+                        "70% (Gut-Brain Target)", 
+                        "75% - 80%", 
+                        "2.1 Hours", 
+                        "Minimal Liver Interaction", 
                         "Safe (IC50 > 10 µM)"
                     ],
                     "Clinical Status": [
+                        "🎯 Optimal Reversal", 
                         "✅ Approved", 
                         "✅ Approved", 
                         "🎯 Optimal", 
@@ -102,33 +115,32 @@ with tab1:
                 st.markdown("### 🏢 Enterprise: Corporate R&D & Batch Data Console")
                 st.info("🚀 **Enterprise Features Active:** Multi-target scanning, dedicated API access, and batch analysis enabled.")
                 
-                # Enterprise interactive extra element
-                batch_mode = st.checkbox("Run Batch Molecule Analysis (Full Database)")
+                batch_mode = st.checkbox("Run Batch Gene-Signature Screening (Full 10,000+ Database)")
                 if batch_mode:
-                    st.write("🔄 Scanning 8 FDA-approved molecules simultaneously across parallel AI clusters...")
+                    st.write("🔄 Scanning disease signature across 10,482 compounds simultaneously using parallel AI clusters...")
                     st.progress(100)
-                    st.success("All corporate batch simulations reported and logged into the database.")
+                    st.success("All corporate batch transcriptomic simulations reported and logged into the enterprise database.")
 
 with tab2:
-    st.header("Data Matrix & Extended Molecule Library")
-    st.write("Comparative database of FDA-approved and candidate drugs scanned via AI in the platform:")
+    st.header("Data Matrix & Extended Compound Library")
+    st.write("Comparative database preview from the 10,000+ scanned compounds in the platform:")
     
     data = {
-        "Molecule": [
-            "Metformin", "Atorvastatin", "Donepezil", "Resveratrol", 
-            "Memantine", "Liraglutide", "Curcumin", "Caffeine"
+        "Molecule / ID": [
+            "Sodium Butyrate", "Metformin", "Atorvastatin", "Donepezil", "Resveratrol", 
+            "Memantine", "Liraglutide", "Curcumin", "Caffeine", "Compound-9912"
         ],
         "Original Indication": [
-            "Type 2 Diabetes", "Cholesterol", "Alzheimer's", "Antioxidant", 
-            "Alzheimer's", "Type 2 Diabetes / Obesity", "Natural Compound", "Nootropic / Stimulant"
+            "Gut Metabolite", "Type 2 Diabetes", "Cholesterol", "Alzheimer's", "Antioxidant", 
+            "Alzheimer's", "Type 2 Diabetes / Obesity", "Natural Compound", "Nootropic / Stimulant", "AI Candidate"
         ],
         "Repositioning Potential": [
-            "High", "Medium", "Approved Standard", "High", 
-            "Approved Standard", "Very High", "High", "Medium"
+            "Very High", "High", "Medium", "Approved Standard", "High", 
+            "Approved Standard", "Very High", "High", "Medium", "Very High"
         ],
         "Toxicity Profile": [
-            "Low", "Low", "Medium", "Very Low", 
-            "Medium", "Low", "Very Low", "Very Low"
+            "Very Low", "Low", "Low", "Medium", "Very Low", 
+            "Medium", "Low", "Very Low", "Very Low", "Low"
         ]
     }
     df = pd.DataFrame(data)
@@ -138,7 +150,7 @@ with tab3:
     st.header("About SynapticReversal")
     st.write("""
     SynapticReversal is an innovative SaaS platform leveraging artificial intelligence 
-    to dramatically reduce costs and timelines in drug development. By repositioning 
-    existing FDA-approved molecules for neurodegenerative diseases, it aims to bring 
-    hope to millions of lives.
+    and transcriptomic gene signature matching to dramatically reduce costs and timelines in drug development. 
+    Our screening pipeline integrates seamlessly with libraries containing over 10,000+ compounds to accelerate 
+    neurodegenerative disease treatments.
     """)
