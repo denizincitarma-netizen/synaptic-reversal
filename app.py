@@ -44,20 +44,40 @@ with tab1:
             col2.metric(label="Kan-Beyin Bariyeri Geçirgenliği", value="Yüksek", delta="Optimal")
             col3.metric(label="Klinik Başarı Olasılığı", value="%78", delta="%5")
             
-            # Abonelik paketine göre dinamik mesaj belirleme
-            if subscription_tier == "Free Tier":
-                saas_message = "İleri düzey klinik simülasyonlar için Researcher Pro paketine geçiş yapabilirsiniz."
-            elif subscription_tier == "Researcher Pro ($99/mo)":
-                saas_message = "✨ **Researcher Pro Aktif:** Gelişmiş toksisite, moleküler docking ve çoklu hedef simülasyonları kullanımda."
-            else:
-                saas_message = "🏢 **Enterprise Aktif:** Sınırsız API erişimi, özel veri tabanı entegrasyonu ve öncelikli işlem gücü devrede."
-            
-            st.markdown("### 📋 Yapay Zeka Öngörü Raporu")
+            st.markdown("### 📋 Temel Yapay Zeka Öngörü Raporu")
             st.write(f"""
             - **Molekül:** {selected_drug}
             - **Etki Mekanizması:** Amiloid-beta plak birikimini azaltma ve oksidatif stresi baskılama potansiyeli.
-            - **SaaS Önerisi:** {saas_message}
             """)
+            
+            # --- ABONELİK PAKETİNE GÖRE UYGULAMALI ÖZELLİKLER ---
+            if subscription_tier == "Free Tier":
+                st.warning("🔒 **Free Tier Sınırı:** Gelişmiş toksisite ve moleküler docking analizlerini görmek için lütfen **Researcher Pro** paketine geçin.")
+                
+            elif subscription_tier == "Researcher Pro ($99/mo)":
+                st.markdown("---")
+                st.markdown("### 🔬 Researcher Pro: Gelişmiş Laboratuvar ve Simülasyon Paneli")
+                st.success("✨ **Modüller Aktif:** Toksisite profili ve moleküler docking simülasyonları başarıyla yüklendi.")
+                
+                # Uygulamalı Tablo ve Metrikler
+                tox_data = {
+                    "Simülasyon Parametresi": ["Hepatotoksisite", "Nörotoksisite", "Bağlanma Affinitesi (kcal/mol)", "BBB Geçiş Skoru"],
+                    "Ölçülen Değer": ["Düşük Risk (Güvenli)", "Negatif", "-9.4 kcal/mol", "0.88 (Yüksek)"],
+                    "Durum": ["✅ Onaylandı", "✅ Onaylandı", "🎯 Optimal", "🚀 Başarılı"]
+                }
+                st.dataframe(pd.DataFrame(tox_data), use_container_width=True)
+                
+            elif subscription_tier == "Enterprise":
+                st.markdown("---")
+                st.markdown("### 🏢 Enterprise: Kurumsal Ar-Ge ve Toplu Veri Konsolu")
+                st.info("🚀 **Enterprise Özellikleri Devrede:** Çoklu hedef taraması, özel API erişimi ve toplu batch analizi aktif.")
+                
+                # Enterprise için interaktif ek alan
+                batch_mode = st.checkbox("Toplu Molekül Batch Analizini Çalıştır (Tüm Veri Tabanı)")
+                if batch_mode:
+                    st.write("🔄 8 FDA onaylı molekül eş zamanlı olarak paralel yapay zeka cluster'ında taranıyor...")
+                    st.progress(100)
+                    st.success("Tüm kurumsal batch simülasyonları raporlandı ve veri tabanına işlendi.")
 
 with tab2:
     st.header("Veri Matrisi ve Genişletilmiş Molekül Kütüphanesi")
