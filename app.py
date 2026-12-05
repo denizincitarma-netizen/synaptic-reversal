@@ -1,144 +1,144 @@
 import streamlit as st
 import pandas as pd
 
-# Sayfa Yapılandırması
+# Page Configuration
 st.set_page_config(
     page_title="SynapticReversal | AI Drug Repositioning",
     page_icon="🧬",
     layout="wide"
 )
 
-# Başlık ve Açıklama
+# Title and Description
 st.title("🧬 SynapticReversal")
 st.subheader("AI-Powered Drug Repositioning SaaS Platform for Alzheimer's Treatment")
 st.markdown("---")
 
-# Kenar Çubuğu (Sidebar) - SaaS Abonelik ve Kontrol Paneli
-st.sidebar.header("🚀 Platform Kontrolü")
+# Sidebar - SaaS Subscription and Control Panel
+st.sidebar.header("🚀 Platform Control")
 subscription_tier = st.sidebar.selectbox(
-    "Abonelik Planı Seçin",
+    "Select Subscription Tier",
     ["Free Tier", "Researcher Pro ($99/mo)", "Enterprise"]
 )
 
 st.sidebar.markdown("---")
-st.sidebar.info(f"Aktif Paket: **{subscription_tier}**\n\nConrad Challenge 2026 için geliştirilmiştir.")
+st.sidebar.info(f"Active Plan: **{subscription_tier}**\n\nDeveloped for Conrad Challenge 2026.")
 
-# Ana Ekran Sekmeleri
-tab1, tab2, tab3 = st.tabs(["💊 İlaç Analiz Motoru", "📊 Veri Matrisi", "💡 Proje Hakkında"])
+# Main Screen Tabs
+tab1, tab2, tab3 = st.tabs(["💊 Drug Analysis Engine", "📊 Data Matrix", "💡 About Project"])
 
 with tab1:
-    st.header("Yapay Zeka Destekli İlaç Eşleştirme")
-    st.write("Mevcut FDA onaylı moleküllerin Alzheimer tedavisindeki nöroprotektif etkilerini simüle edin.")
+    st.header("AI-Powered Drug Matching Engine")
+    st.write("Simulate neuroprotective effects of existing FDA-approved molecules for Alzheimer's disease treatment.")
     
     selected_drug = st.selectbox(
-        "İncelenecek Molekülü Seçin:",
+        "Select Molecule to Analyze:",
         ["Metformin", "Atorvastatin", "Donepezil", "Resveratrol", "Memantine", "Liraglutide", "Curcumin", "Caffeine"]
     )
     
-    if st.button("Analizi Başlat", type="primary"):
-        with st.spinner("Yapay zeka modelleri ve biyolojik ağlar taranıyor..."):
-            st.success(f"**{selected_drug}** için analiz tamamlandı!")
+    if st.button("Start Analysis", type="primary"):
+        with st.spinner("Scanning AI models and biological networks..."):
+            st.success(f"Analysis completed for **{selected_drug}**!")
             
             col1, col2, col3 = st.columns(3)
-            col1.metric(label="Bağlanabilirlik Skoru", value="0.89", delta="+0.12")
-            col2.metric(label="Kan-Beyin Bariyeri Geçirgenliği", value="Yüksek", delta="Optimal")
-            col3.metric(label="Klinik Başarı Olasılığı", value="%78", delta="%5")
+            col1.metric(label="Binding Affinity Score", value="0.89", delta="+0.12")
+            col2.metric(label="Blood-Brain Barrier (BBB) Permeability", value="High", delta="Optimal")
+            col3.metric(label="Clinical Success Probability", value="78%", delta="5%")
             
-            st.markdown("### 📋 Temel Yapay Zeka Öngörü Raporu")
+            st.markdown("### 📋 AI Predictive Report")
             st.write(f"""
-            - **Molekül:** {selected_drug}
-            - **Etki Mekanizması:** Amiloid-beta plak birikimini azaltma ve oksidatif stresi baskılama potansiyeli.
+            - **Molecule:** {selected_drug}
+            - **Mechanism of Action:** Potential to reduce Amyloid-beta plaque accumulation and suppress oxidative stress.
             """)
             
-            # --- ABONELİK PAKETİNE GÖRE UYGULAMALI ÖZELLİKLER ---
+            # --- TIER-BASED DYNAMIC FEATURES ---
             if subscription_tier == "Free Tier":
-                st.warning("🔒 **Free Tier Sınırı:** Gelişmiş toksisite ve moleküler docking analizlerini görmek için lütfen **Researcher Pro** paketine geçin.")
+                st.warning("🔒 **Free Tier Limit:** Upgrade to **Researcher Pro** to access advanced toxicity and molecular docking analyses.")
                 
             elif subscription_tier == "Researcher Pro ($99/mo)":
                 st.markdown("---")
-                st.markdown("### 🔬 Researcher Pro: Gelişmiş Laboratuvar ve ADMET Simülasyon Paneli")
-                st.success("✨ **Finalist Seviyesi Aktif:** Kapsamlı toksisite, farmakokinetik ve moleküler docking matrisi yüklendi.")
+                st.markdown("### 🔬 Researcher Pro: Advanced Laboratory & ADMET Simulation Panel")
+                st.success("✨ **Finalist Level Active:** Comprehensive toxicity, pharmacokinetics, and molecular docking matrix loaded.")
                 
-                # Finalist seviyesinde zenginleştirilmiş ADMET ve Toksisite Tablosu
+                # Finalist-level enriched ADMET and Toxicity Table
                 advanced_tox_data = {
-                    "Simülasyon / ADMET Parametresi": [
-                        "Hepatotoksisite", 
-                        "Nörotoksisite", 
-                        "Bağlanma Affinitesi", 
-                        "BBB Geçiş Skoru", 
-                        "Oral Biyoyararlanım (%)", 
-                        "Plazma Protein Bağlanma", 
-                        "Yarı Ömür (Half-Life)", 
-                        "CYP450 Enzim Profili", 
-                        "hERG Kanal Güvenliği"
+                    "Simulation / ADMET Parameter": [
+                        "Hepatotoxicity", 
+                        "Neurotoxicity", 
+                        "Binding Affinity", 
+                        "BBB Penetration Score", 
+                        "Oral Bioavailability (%)", 
+                        "Plasma Protein Binding", 
+                        "Half-Life", 
+                        "CYP450 Enzyme Profile", 
+                        "hERG Channel Safety"
                     ],
-                    "Ölçülen Değer": [
-                        "Düşük Risk (Güvenli)", 
-                        "Negatif", 
+                    "Measured Value": [
+                        "Low Risk (Safe)", 
+                        "Negative", 
                         "-9.4 kcal/mol", 
-                        "0.88 (Yüksek)", 
-                        "%62 (Optimal Emilim)", 
-                        "%85 - %90", 
-                        "5.4 Saat", 
-                        "CYP3A4 İnhibisyonu Düşük", 
-                        "Güvenli (IC50 > 10 µM)"
+                        "0.88 (High)", 
+                        "62% (Optimal Absorption)", 
+                        "85% - 90%", 
+                        "5.4 Hours", 
+                        "Low CYP3A4 Inhibition", 
+                        "Safe (IC50 > 10 µM)"
                     ],
-                    "Klinik Durum": [
-                        "✅ Onaylandı", 
-                        "✅ Onaylandı", 
+                    "Clinical Status": [
+                        "✅ Approved", 
+                        "✅ Approved", 
                         "🎯 Optimal", 
-                        "🚀 Başarılı", 
-                        "📊 Yüksek Verim", 
-                        "🛡️ Kararlı", 
-                        "⏱️ İdeal Aralık", 
-                        "⚡ Düşük Etkileşim", 
-                        "🔒 Kardiyak Güvenli"
+                        "🚀 Successful", 
+                        "📊 High Yield", 
+                        "🛡️ Stable", 
+                        "⏱️ Ideal Range", 
+                        "⚡ Low Interaction", 
+                        "🔒 Cardiac Safe"
                     ]
                 }
                 st.dataframe(pd.DataFrame(advanced_tox_data), use_container_width=True)
                 
             elif subscription_tier == "Enterprise":
                 st.markdown("---")
-                st.markdown("### 🏢 Enterprise: Kurumsal Ar-Ge ve Toplu Veri Konsolu")
-                st.info("🚀 **Enterprise Özellikleri Devrede:** Çoklu hedef taraması, özel API erişimi ve toplu batch analizi aktif.")
+                st.markdown("### 🏢 Enterprise: Corporate R&D & Batch Data Console")
+                st.info("🚀 **Enterprise Features Active:** Multi-target scanning, dedicated API access, and batch analysis enabled.")
                 
-                # Enterprise için interaktif ek alan
-                batch_mode = st.checkbox("Toplu Molekül Batch Analizini Çalıştır (Tüm Veri Tabanı)")
+                # Enterprise interactive extra element
+                batch_mode = st.checkbox("Run Batch Molecule Analysis (Full Database)")
                 if batch_mode:
-                    st.write("🔄 8 FDA onaylı molekül eş zamanlı olarak paralel yapay zeka cluster'ında taranıyor...")
+                    st.write("🔄 Scanning 8 FDA-approved molecules simultaneously across parallel AI clusters...")
                     st.progress(100)
-                    st.success("Tüm kurumsal batch simülasyonları raporlandı ve veri tabanına işlendi.")
+                    st.success("All corporate batch simulations reported and logged into the database.")
 
 with tab2:
-    st.header("Veri Matrisi ve Genişletilmiş Molekül Kütüphanesi")
-    st.write("Platformda yapay zeka ile taranan FDA onaylı ve aday ilaçların karşılaştırmalı veri tabanı:")
+    st.header("Data Matrix & Extended Molecule Library")
+    st.write("Comparative database of FDA-approved and candidate drugs scanned via AI in the platform:")
     
     data = {
-        "Molekül": [
+        "Molecule": [
             "Metformin", "Atorvastatin", "Donepezil", "Resveratrol", 
             "Memantine", "Liraglutide", "Curcumin", "Caffeine"
         ],
-        "Orijinal Endikasyon": [
-            "Tip 2 Diyabet", "Kolesterol", "Alzheimer", "Antioksidan", 
-            "Alzheimer", "Tip 2 Diyabet / Obezite", "Doğal Bileşik", "Nootropik / Uyarıcı"
+        "Original Indication": [
+            "Type 2 Diabetes", "Cholesterol", "Alzheimer's", "Antioxidant", 
+            "Alzheimer's", "Type 2 Diabetes / Obesity", "Natural Compound", "Nootropic / Stimulant"
         ],
-        "Yeniden Konumlandırma Potansiyeli": [
-            "Yüksek", "Orta", "Onaylı Standart", "Yüksek", 
-            "Onaylı Standart", "Çok Yüksek", "Yüksek", "Orta"
+        "Repositioning Potential": [
+            "High", "Medium", "Approved Standard", "High", 
+            "Approved Standard", "Very High", "High", "Medium"
         ],
-        "Toksisite Profili": [
-            "Düşük", "Düşük", "Orta", "Çok Düşük", 
-            "Orta", "Düşük", "Çok Düşük", "Çok Düşük"
+        "Toxicity Profile": [
+            "Low", "Low", "Medium", "Very Low", 
+            "Medium", "Low", "Very Low", "Very Low"
         ]
     }
     df = pd.DataFrame(data)
     st.dataframe(df, use_container_width=True)
 
 with tab3:
-    st.header("SynapticReversal Nedir?")
+    st.header("About SynapticReversal")
     st.write("""
-    SynapticReversal, ilaç geliştirme süreçlerindeki maliyetleri ve süreyi dramatik 
-    şekilde düşürmek amacıyla yapay zekayı kullanan yenilikçi bir SaaS platformudur. 
-    Mevcut FDA onaylı molekülleri nörodejeneratif hastalıklar için yeniden 
-    konumlandırarak milyonlarca hayata umut olmayı hedefler.
+    SynapticReversal is an innovative SaaS platform leveraging artificial intelligence 
+    to dramatically reduce costs and timelines in drug development. By repositioning 
+    existing FDA-approved molecules for neurodegenerative diseases, it aims to bring 
+    hope to millions of lives.
     """)
