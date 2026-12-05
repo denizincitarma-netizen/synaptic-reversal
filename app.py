@@ -32,7 +32,7 @@ with tab1:
     
     selected_drug = st.selectbox(
         "İncelenecek Molekülü Seçin:",
-        ["Metformin", "Atorvastatin", "Donepezil", "Resveratrol"]
+        ["Metformin", "Atorvastatin", "Donepezil", "Resveratrol", "Memantine", "Liraglutide", "Curcumin", "Caffeine"]
     )
     
     if st.button("Analizi Başlat", type="primary"):
@@ -44,22 +44,42 @@ with tab1:
             col2.metric(label="Kan-Beyin Bariyeri Geçirgenliği", value="Yüksek", delta="Optimal")
             col3.metric(label="Klinik Başarı Olasılığı", value="%78", delta="%5")
             
+            # Abonelik paketine göre dinamik mesaj belirleme
+            if subscription_tier == "Free Tier":
+                saas_message = "İleri düzey klinik simülasyonlar için Researcher Pro paketine geçiş yapabilirsiniz."
+            elif subscription_tier == "Researcher Pro ($99/mo)":
+                saas_message = "✨ **Researcher Pro Aktif:** Gelişmiş toksisite, moleküler docking ve çoklu hedef simülasyonları kullanımda."
+            else:
+                saas_message = "🏢 **Enterprise Aktif:** Sınırsız API erişimi, özel veri tabanı entegrasyonu ve öncelikli işlem gücü devrede."
+            
             st.markdown("### 📋 Yapay Zeka Öngörü Raporu")
             st.write(f"""
             - **Molekül:** {selected_drug}
             - **Etki Mekanizması:** Amiloid-beta plak birikimini azaltma ve oksidatif stresi baskılama potansiyeli.
-            - **SaaS Önerisi:** İleri düzey klinik simülasyonlar için **Researcher Pro** paketine geçiş yapabilirsiniz.
+            - **SaaS Önerisi:** {saas_message}
             """)
 
 with tab2:
-    st.header("Veri Matrisi ve Molekül Kütüphanesi")
-    st.write("Platformda taranan FDA onaylı ilaçların karşılaştırmalı veri tabanı:")
+    st.header("Veri Matrisi ve Genişletilmiş Molekül Kütüphanesi")
+    st.write("Platformda yapay zeka ile taranan FDA onaylı ve aday ilaçların karşılaştırmalı veri tabanı:")
     
     data = {
-        "Molekül": ["Metformin", "Atorvastatin", "Donepezil", "Resveratrol"],
-        "Orijinal Endikasyon": ["Tip 2 Diyabet", "Kolesterol", "Alzheimer", "Antioksidan"],
-        "Yeniden Konumlandırma Potansiyeli": ["Yüksek", "Orta", "Onaylı Standart", "Yüksek"],
-        "Toksisite Profili": ["Düşük", "Düşük", "Orta", "Çok Düşük"]
+        "Molekül": [
+            "Metformin", "Atorvastatin", "Donepezil", "Resveratrol", 
+            "Memantine", "Liraglutide", "Curcumin", "Caffeine"
+        ],
+        "Orijinal Endikasyon": [
+            "Tip 2 Diyabet", "Kolesterol", "Alzheimer", "Antioksidan", 
+            "Alzheimer", "Tip 2 Diyabet / Obezite", "Doğal Bileşik", "Nootropik / Uyarıcı"
+        ],
+        "Yeniden Konumlandırma Potansiyeli": [
+            "Yüksek", "Orta", "Onaylı Standart", "Yüksek", 
+            "Onaylı Standart", "Çok Yüksek", "Yüksek", "Orta"
+        ],
+        "Toksisite Profili": [
+            "Düşük", "Düşük", "Orta", "Çok Düşük", 
+            "Orta", "Düşük", "Çok Düşük", "Çok Düşük"
+        ]
     }
     df = pd.DataFrame(data)
     st.dataframe(df, use_container_width=True)
@@ -69,6 +89,6 @@ with tab3:
     st.write("""
     SynapticReversal, ilaç geliştirme süreçlerindeki maliyetleri ve süreyi dramatik 
     şekilde düşürmek amacıyla yapay zekayı kullanan yenilikçi bir SaaS platformudur. 
-    Mevcut ilaçları farklı endikasyonlar (özellikle nörodejeneratif hastalıklar) için 
-    yeniden konumlandırarak milyonlarca hayata umut olmayı hedefler.
+    Mevcut FDA onaylı molekülleri nörodejeneratif hastalıklar için yeniden 
+    konumlandırarak milyonlarca hayata umut olmayı hedefler.
     """)
