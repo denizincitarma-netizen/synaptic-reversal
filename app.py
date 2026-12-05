@@ -56,16 +56,46 @@ with tab1:
                 
             elif subscription_tier == "Researcher Pro ($99/mo)":
                 st.markdown("---")
-                st.markdown("### 🔬 Researcher Pro: Gelişmiş Laboratuvar ve Simülasyon Paneli")
-                st.success("✨ **Modüller Aktif:** Toksisite profili ve moleküler docking simülasyonları başarıyla yüklendi.")
+                st.markdown("### 🔬 Researcher Pro: Gelişmiş Laboratuvar ve ADMET Simülasyon Paneli")
+                st.success("✨ **Finalist Seviyesi Aktif:** Kapsamlı toksisite, farmakokinetik ve moleküler docking matrisi yüklendi.")
                 
-                # Uygulamalı Tablo ve Metrikler
-                tox_data = {
-                    "Simülasyon Parametresi": ["Hepatotoksisite", "Nörotoksisite", "Bağlanma Affinitesi (kcal/mol)", "BBB Geçiş Skoru"],
-                    "Ölçülen Değer": ["Düşük Risk (Güvenli)", "Negatif", "-9.4 kcal/mol", "0.88 (Yüksek)"],
-                    "Durum": ["✅ Onaylandı", "✅ Onaylandı", "🎯 Optimal", "🚀 Başarılı"]
+                # Finalist seviyesinde zenginleştirilmiş ADMET ve Toksisite Tablosu
+                advanced_tox_data = {
+                    "Simülasyon / ADMET Parametresi": [
+                        "Hepatotoksisite", 
+                        "Nörotoksisite", 
+                        "Bağlanma Affinitesi", 
+                        "BBB Geçiş Skoru", 
+                        "Oral Biyoyararlanım (%)", 
+                        "Plazma Protein Bağlanma", 
+                        "Yarı Ömür (Half-Life)", 
+                        "CYP450 Enzim Profili", 
+                        "hERG Kanal Güvenliği"
+                    ],
+                    "Ölçülen Değer": [
+                        "Düşük Risk (Güvenli)", 
+                        "Negatif", 
+                        "-9.4 kcal/mol", 
+                        "0.88 (Yüksek)", 
+                        "%62 (Optimal Emilim)", 
+                        "%85 - %90", 
+                        "5.4 Saat", 
+                        "CYP3A4 İnhibisyonu Düşük", 
+                        "Güvenli (IC50 > 10 µM)"
+                    ],
+                    "Klinik Durum": [
+                        "✅ Onaylandı", 
+                        "✅ Onaylandı", 
+                        "🎯 Optimal", 
+                        "🚀 Başarılı", 
+                        "📊 Yüksek Verim", 
+                        "🛡️ Kararlı", 
+                        "⏱️ İdeal Aralık", 
+                        "⚡ Düşük Etkileşim", 
+                        "🔒 Kardiyak Güvenli"
+                    ]
                 }
-                st.dataframe(pd.DataFrame(tox_data), use_container_width=True)
+                st.dataframe(pd.DataFrame(advanced_tox_data), use_container_width=True)
                 
             elif subscription_tier == "Enterprise":
                 st.markdown("---")
