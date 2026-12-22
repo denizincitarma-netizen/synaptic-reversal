@@ -84,7 +84,7 @@ subscription_tier = st.sidebar.selectbox(
 )
 
 st.sidebar.markdown("---")
-st.sidebar.info(f"Active Plan: **{subscription_tier}**\n\nDeveloped for Conrad Challenge 2026–2027.")
+st.sidebar.info(f"Active Plan: **{subscription_tier}**\n\nDeveloped for Diamond Challenge 2026–2027.")
 
 # Main Screen Tabs
 tab1, tab2, tab3 = st.tabs(["Gene Signature & Drug Engine", "Data Matrix", "About Project"])
@@ -176,7 +176,7 @@ with tab1:
             col1, col2, col3 = st.columns(3)
             col1.metric(label="Gene Reversal Score (Connectivity)", value=score, delta="Optimal Reversal")
             col2.metric(label="Blood-Brain Barrier (BBB) Permeability", value=bbb_display, delta="RF Model Est.")
-            col3.metric(label="Clinical Success Probability", value=prob, delta="+11% vs Baseline")
+            col3.metric(label="Overall CNS Suitability Score", value=prob, delta="+11% vs Baseline")
 
             st.caption(
                 f"BBB Model Features (MW, LogP, TPSA, HBD, HBA): "
@@ -184,11 +184,11 @@ with tab1:
             )
 
             st.markdown("### AI Transcriptomic Predictive Report")
-            st.write(f"""
-- **Target Molecule / ID:** {search_query}
-- **Gene Signature Match:** Reverses neurodegenerative up-regulated inflammatory pathways and restores synaptic plasticity markers.
-- **Mechanism of Action:** {mechanism}
-            """)
+            st.write(
+                f"- **Target Molecule / ID:** {search_query}\n"
+                f"- **Gene Signature Match:** Reverses neurodegenerative up-regulated inflammatory pathways and restores synaptic plasticity markers.\n"
+                f"- **Mechanism of Action:** {mechanism}"
+            )
 
             st.markdown("### Differential Gene Expression: Disease State vs. Post-Treatment Reversal")
             st.caption(f"Log2 Fold Change comparison across key Alzheimer's biomarkers before and after {search_query} simulation.")
